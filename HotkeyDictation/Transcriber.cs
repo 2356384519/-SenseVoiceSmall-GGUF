@@ -4,13 +4,11 @@ namespace SenseVoiceHotkey;
 
 internal static class Transcriber
 {
-    private static readonly string ModelDir = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-        "models", "sensevoice");
+    private static readonly string ExeDir = Path.GetDirectoryName(Environment.ProcessPath)!;
 
-    private static readonly string GgufExe = Path.Combine(ModelDir, "llama-funasr-sensevoice.exe");
-    private static readonly string GgufModel = Path.Combine(ModelDir, "sensevoice-small-q8.gguf");
-    private static readonly string GgufVad = Path.Combine(ModelDir, "fsmn-vad.gguf");
+    private static readonly string GgufExe = Path.Combine(ExeDir, "llama-funasr-sensevoice.exe");
+    private static readonly string GgufModel = Path.Combine(ExeDir, "sensevoice-small-q8.gguf");
+    private static readonly string GgufVad = Path.Combine(ExeDir, "fsmn-vad.gguf");
 
     public static string? Transcribe(byte[] wavData)
     {

@@ -27,17 +27,15 @@ internal static class Program
             ContextMenuStrip = CreateMenu(),
         };
 
-        var modelDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            "models", "sensevoice");
+        var exeDir = Path.GetDirectoryName(Environment.ProcessPath)!;
 
-        var ggufExe = Path.Combine(modelDir, "llama-funasr-sensevoice.exe");
-        var ggufModel = Path.Combine(modelDir, "sensevoice-small-q8.gguf");
+        var ggufExe = Path.Combine(exeDir, "llama-funasr-sensevoice.exe");
+        var ggufModel = Path.Combine(exeDir, "sensevoice-small-q8.gguf");
 
         if (!File.Exists(ggufExe) || !File.Exists(ggufModel))
         {
             System.Windows.Forms.MessageBox.Show(
-                $"未找到 SenseVoice GGUF 模型文件:\n{modelDir}\n\n请先下载模型。",
+                $"未找到 SenseVoice GGUF 模型文件:\n{exeDir}\n\n请检查文件完整性。",
                 "缺少模型", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
